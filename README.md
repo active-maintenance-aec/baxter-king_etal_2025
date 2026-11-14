@@ -140,7 +140,7 @@ are unverifiable because the article states no number.
 ### Does the deposited archive run?
 
 The deposit ships 101 files of code, data and metadata and no output
-directory. Run in order, 61 of its 63 scripts complete and 2 fail. Every
+directory. Run in order, 60 of its 63 scripts complete and 3 fail. Every
 write in the deposit goes to a directory the deposit does not ship, so a
 full run overwrites 0 of the 101 deposited files. Running the archive in
 place would therefore be safe here, which is not something a reader
@@ -191,13 +191,13 @@ behind.
 
 | Pass       | Errors | Ran clean |
 |:-----------|-------:|----------:|
-| as_shipped |      2 |        61 |
+| as_shipped |      3 |        60 |
 | stripped   |     15 |        48 |
 
 Deposited scripts, as shipped and against a copy holding only deposited
 files
 
-13 scripts run in the first pass and fail in the second. All of them
+12 scripts run in the first pass and fail in the second. All of them
 read a model object an earlier script wrote, which is the deposit
 working as intended rather than a defect: `code/main.R` sources the
 analysis scripts before the tables and figures. It does mean that no
@@ -209,6 +209,7 @@ table or figure script in this deposit can be checked on its own.
 |:---|:---|
 | code/figures/figure_mini_meta.R | Error in eval(ei, envir) : object ‘four_colors’ not found |
 | code/figures/appendix_figures_D24_D45.R | Error in `method(update_ggplot, list(class_any, ggplot2::ggplot))`: |
+| code/tables/table_A2.R | Error: The “tabular” theme was removed from `tinytable`. Use theme_latex(x, environment = “tabular”) instead. |
 
 Deposited scripts that fail when the deposit is run in order
 
@@ -585,7 +586,7 @@ The acceptance test for a full run is that
 | modelsummary | 2.6.0      |
 | ggplot2      | 4.0.3      |
 | patchwork    | 1.3.2      |
-| kableExtra   | 1.4.0      |
+| kableExtra   | 1.4.1      |
 | here         | 1.0.2      |
 
 Package versions this report was built under

@@ -54,7 +54,7 @@ as_shipped,code/figures/appendix_figure_E46.R,ok,
 as_shipped,code/tables/table_2.R,ok,
 as_shipped,code/tables/table_3.R,ok,
 as_shipped,code/tables/table_A1.R,ok,
-as_shipped,code/tables/table_A2.R,ok,
+as_shipped,code/tables/table_A2.R,error,"Error: The ""tabular"" theme was removed from `tinytable`. Use theme_latex(x, environment = ""tabular"") instead."
 as_shipped,code/tables/table_A3.R,ok,
 as_shipped,code/tables/equiv_test_w3_endorse.R,ok,
 as_shipped,code/tables/equiv_test_w5_endorse.R,ok,
