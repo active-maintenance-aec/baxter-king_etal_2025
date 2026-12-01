@@ -19,3 +19,6 @@ original/
 
 # RStudio project state
 .Rproj.user/
+
+# Rendering README.qmd writes the report here too; the tracked copy is report/.
+/baxter-king_etal_2025_report.pdf
