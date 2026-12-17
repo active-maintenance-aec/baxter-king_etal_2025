@@ -7,6 +7,13 @@ format:
     toc: true
   pdf:
     output-file: baxter-king_etal_2025_report.pdf
+    # Long file names in inline code have no break points, so they ran past the margin:
+    # allow a line break after every underscore, and let URLs break anywhere.
+    include-in-header:
+      text: |
+        \usepackage{xurl}
+        \let\oldunderscore\_
+        \renewcommand{\_}{\oldunderscore\allowbreak}
     toc: true
     number-sections: true
     keep-tex: false
@@ -60,10 +67,16 @@ status_count <- function(which_pass, which_status) {
   sum(run_status$pass == which_pass & run_status$status == which_status)
 }
 
-show_table <- function(d, caption = NULL) {
+# Under Quarto every LaTeX table is a longtable, which cannot be scaled down, so wide
+# tables get fixed widths on the long text columns instead.
+show_table <- function(d, caption = NULL, widths = NULL) {
   if (latex_out) {
-    kable(d, booktabs = TRUE, caption = caption) |>
-      kable_styling(latex_options = c("striped", "scale_down"))
+    k <- kable(d, booktabs = TRUE, caption = caption) |>
+      kable_styling(latex_options = "striped")
+    for (i in seq_along(widths)) {
+      k <- column_spec(k, as.integer(names(widths)[i]), width = widths[[i]])
+    }
+    k
   } else {
     kable(d, caption = caption)
   }
@@ -174,7 +187,8 @@ show_table(
   run_status |>
     filter(pass == "as_shipped", status == "error") |>
     select(Script = script, Error = message),
-  caption = "Deposited scripts that fail when the deposit is run in order"
+  caption = "Deposited scripts that fail when the deposit is run in order",
+  widths = c("1" = "6.2cm", "2" = "8cm")
 )
 ```
 
@@ -250,7 +264,8 @@ show_table(
       Rewrite = value_rewrite,
       Locus = defect_locus
     ),
-  caption = "Every row where the maintained rewrite disagrees with the article"
+  caption = "Every row where the maintained rewrite disagrees with the article",
+  widths = c("1" = "7cm", "2" = "1.6cm", "3" = "1.6cm", "4" = "2cm")
 )
 ```
 
