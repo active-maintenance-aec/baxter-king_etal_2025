@@ -949,6 +949,18 @@ equivalence_rows <- tribble(
     "Read as: the two disagree when one detects heterogeneity and the other does not, or when both do and their signs differ. Two of the 26 experiment arms are discordant on that reading, and the count does not change under the deposit's own standard error."
 )
 
+# Survey wave sizes ----
+# The sentence gives one size for waves five through eight, and wave five is the
+# one it misstates. The row takes its identifier from published_claims.csv,
+# which is the identifier the errata spine cites.
+wave_size_rows <- tribble(
+  ~claim_id, ~table_figure, ~claim, ~value_script, ~value_paper, ~value_rewrite, ~expect_rewrite, ~defect_locus, ~notes,
+  "methods_late_wave_size", "Materials and methods", "Respondents in wave five, given as one of waves five through eight",
+    NA, "30,000",
+    text_value(text_endorsement, "Wave five respondents across the deposited wave-five files"), TRUE, "paper_internal",
+    "The article gives waves five through eight 30,000 respondents each. The deposited wave-five files and the appendix CONSORT diagram for E-2 give wave five about half that."
+)
+
 # Assemble ----
 gt <- bind_rows(
   table_1_rows,
@@ -965,7 +977,8 @@ gt <- bind_rows(
   section_c_rows,
   unlabelled_figures,
   text_rows,
-  equivalence_rows
+  equivalence_rows,
+  wave_size_rows
 )
 
 gt <-
@@ -1052,10 +1065,10 @@ if (nrow(uncounted) > 0) {
 
 gt <-
   gt |>
-  mutate(claim_id = str_remove_all(
+  mutate(claim_id = coalesce(claim_id, str_remove_all(
     str_replace_all(str_to_lower(paste(table_figure, claim)), "[^a-z0-9]+", "_"),
     "^_|_$"
-  )) |>
+  ))) |>
   select(paper_id, claim_id, table_figure, claim, value_script, value_paper, match,
          value_rewrite, match_rewrite, defect_locus, notes)
 

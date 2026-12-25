@@ -24,7 +24,10 @@
 - [Maintained Rewrite Verification](#maintained-rewrite-verification)
 - [R Environment](#r-environment)
 
-**Archived at Zenodo:** [doi:10.5281/zenodo.24168270](https://doi.org/10.5281/zenodo.24168270). This DOI always resolves to the latest release of the maintained version.
+**Archived at Zenodo:**
+[doi:10.5281/zenodo.24168270](https://doi.org/10.5281/zenodo.24168270).
+This DOI always resolves to the latest release of the maintained
+version.
 
 *Drafted by Claude Opus 5 under the supervision of Alex Coppock.*
 
@@ -131,10 +134,10 @@ intentions by 8.3 points, again without partisan heterogeneity.
 
 ## Summary
 
-The ground truth carries 506 rows. Where the deposited code produces a
+The ground truth carries 507 rows. Where the deposited code produces a
 number the article prints, it reproduces it: 445 such comparisons agree
 at the precision the page prints and 7 do not. The maintained rewrite
-agrees with the article on 475 values and disagrees on 25, and 6 rows
+agrees with the article on 475 values and disagrees on 26, and 6 rows
 are unverifiable because the article states no number.
 
 ### Does the deposited archive run?
@@ -158,23 +161,25 @@ footnote. Of the 704 numbers printed on the section C appendix figures,
 The first class is the sample sizes of Table 1, which count respondents
 enrolled in each experiment while the deposited analysis files hold
 fewer rows, together with one appendix claim that turns on a coding
-error in the deposit. The second is new and is a choice this rewrite
-makes rather than a defect in the article. `lm_lin()` reports the effect
-at the covariate means, and that quantity exists only while every
-covariate is interacted with the treatment. In 21 of the 154 conditional
-cells behind the section C panels, on 11 of the 22 figures, one race
-category is empty in one of the two arms, which makes the centred race
-covariate, its treatment interaction, the intercept and the treatment
-indicator four exactly collinear columns. The fit is the same whichever
-of the four is dropped and the treatment coefficient is not, so the
-published number in those cells records which column the decomposition
-aliased rather than an effect, and no version of any software identifies
-the quantity there. The rewrite removes the race covariate from those
-cells and from no others, which restores the estimand where it was
-missing and leaves the other 133 cells at the covariate list the article
-used. The `covariates_trimmed` column of
-`ground_truth/section_c_cells.csv` names the covariate wherever one was
-removed.
+error in the deposit and two places where the article disagrees with
+itself: the size of survey wave five, and how often the interaction
+terms and the differences in conditional average treatment effects
+agree. The second is new and is a choice this rewrite makes rather than
+a defect in the article. `lm_lin()` reports the effect at the covariate
+means, and that quantity exists only while every covariate is interacted
+with the treatment. In 21 of the 154 conditional cells behind the
+section C panels, on 11 of the 22 figures, one race category is empty in
+one of the two arms, which makes the centred race covariate, its
+treatment interaction, the intercept and the treatment indicator four
+exactly collinear columns. The fit is the same whichever of the four is
+dropped and the treatment coefficient is not, so the published number in
+those cells records which column the decomposition aliased rather than
+an effect, and no version of any software identifies the quantity there.
+The rewrite removes the race covariate from those cells and from no
+others, which restores the estimand where it was missing and leaves the
+other 133 cells at the covariate list the article used. The
+`covariates_trimmed` column of `ground_truth/section_c_cells.csv` names
+the covariate wherever one was removed.
 
 ------------------------------------------------------------------------
 
@@ -330,7 +335,7 @@ gives the same digits.
 | Table 2                   |   20 |             20 |             20 |               0 |
 | Results, endorsements     |   14 |              8 |             12 |               1 |
 | Table 1                   |   10 |              0 |              0 |              10 |
-| Materials and methods     |    7 |              2 |              4 |               2 |
+| Materials and methods     |    8 |              2 |              4 |               3 |
 | Results, information      |    5 |              5 |              5 |               0 |
 | Results, guidance         |    3 |              2 |              2 |               0 |
 | Figure 2                  |    2 |              0 |              0 |               0 |
@@ -394,6 +399,7 @@ Ground truth by location in the article
 | E-2 unvaccinated respondents interviewed | 7,249 | 7197 | archive |
 | Mandate vignettes affirming equivalence at 10 points | 2 | 1 | archive |
 | Experiments where the interaction term and the difference-in-CATEs disagree | 1 | 2 | paper_internal |
+| Respondents in wave five, given as one of waves five through eight | 30,000 | 14557 | paper_internal |
 
 Every row where the maintained rewrite disagrees with the article
 
@@ -406,9 +412,11 @@ the whole project: the union of the respondent identifiers in the ten
 deposited analysis files is larger than the 85,191 the abstract reports,
 so the deposit does not contain the file from which that number was
 counted. Another is the same gap restated in the text for E-2. The
-remaining 2 are the equivalence claim discussed above and one appendix
-claim about how often the interaction terms and the differences in
-conditional average treatment effects agree.
+remaining 3 are the equivalence claim discussed above, the claim about
+how often the interaction terms and the differences in conditional
+average treatment effects agree, and the size of survey wave five, which
+the Materials and methods put at 30,000 respondents and the deposited
+wave-five files at 14,557.
 
 ### Coverage of the published floats
 
@@ -476,7 +484,9 @@ is missing. `definitional`, `structural` and `transcribed` claims have
 no pipeline counterpart by construction: a scale endpoint is checked
 against the survey instrument, a count of experimental groups against
 the pipeline object with one row per group, and a number the article
-takes from another source against that source.
+takes from another source against that source. The one exception is the
+wave size in entry 2 of the errata note, a `structural` claim that
+carries a ground-truth row because the note corrects it.
 
 `maintained/in_text_claims.R` prints every one of these numbers beside
 the article’s own sentence, reaching each by its own route from the same

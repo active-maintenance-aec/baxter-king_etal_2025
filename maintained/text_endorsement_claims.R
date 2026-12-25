@@ -3,6 +3,7 @@
 # Depends on: helpers.R, analysis_e1_endorse_wave3.R, analysis_e2_endorse_wave5.R
 # Description: The quantities the article states in prose or in a footnote for the
 # two endorsement experiments, and which no deposited script writes to a file.
+# It also counts the respondents in wave five, the wave E-2 was fielded in.
 
 source(here::here("maintained", "helpers.R"))
 
@@ -82,6 +83,14 @@ e2_shares_leaners_with_party <-
   group_by(party = as.character(pid7_collapsed)) |>
   summarize(share = weighted.mean(Y, weights), .groups = "drop")
 
+# Respondents in wave five ----
+# The union of respondent identifiers across the deposited wave-five files.
+w5_respondents <-
+  list.files(data_dir, pattern = "^data_w5_.*[.]rds$", full.names = TRUE) |>
+  map(\(f) read_rds(f)$respondent_id) |>
+  reduce(union) |>
+  length()
+
 claims <- tribble(
   ~claim, ~value,
   "E-1 Trump endorsement, average treatment effect", e1_trump$estimate,
@@ -98,6 +107,7 @@ claims <- tribble(
   "E-2 Obama endorsement, average treatment effect", e2_obama$estimate,
   "E-2 Obama endorsement, standard error", e2_obama$std.error,
   "E-2 respondents in the deposited analysis file", nrow(w5_endorse),
+  "Wave five respondents across the deposited wave-five files", w5_respondents,
   "E-2 share likely to vaccinate, Democrats (leaners with independents)",
     e2_shares$share[e2_shares$party == "Democrat"],
   "E-2 share likely to vaccinate, independents (leaners with independents)",

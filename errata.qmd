@@ -605,6 +605,16 @@ quantified <- entries |>
 
 stopifnot(all(lengths(quantified$ids) == lengths(quantified$values)))
 
+# Every id an entry claims to correct must be a real ground-truth claim.
+gt_ids <- read_csv(here("ground_truth", "baxter-king_etal_2025_ground_truth.csv"),
+                   show_col_types = FALSE)$claim_id
+cited_ids <- entries$claim_ids |>
+  str_split(";") |>
+  unlist() |>
+  str_trim() |>
+  discard(\(x) is.na(x) | x == "")
+stopifnot(all(cited_ids %in% gt_ids))
+
 value_placed <- pmap_lgl(quantified, function(...) {
   e <- list(...)
   if (length(e$values) == length(e$spans)) {
